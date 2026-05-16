@@ -95,6 +95,8 @@ src/pipeline.py
 | **🏆 Model Performance** | CV comparison, confusion matrix, ROC curves, PR curves |
 | **💡 SHAP Explainability** | Global importance, per-class bar, beeswarm, per-patient waterfall |
 
+<img width="1619" height="884" alt="image" src="https://github.com/user-attachments/assets/73d4e629-377c-4a2c-97bf-bdcf2324e5fb" />
+
 ---
 
 ## Project Structure
@@ -138,5 +140,3 @@ diabetes_predictor/
 
 ---
 
-## License
-MIT
