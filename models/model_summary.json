@@ -1,0 +1,46 @@
+{
+  "best_model": "XGBoost",
+  "n_features": 17,
+  "features": [
+    "polygenic_risk_score",
+    "hba1c",
+    "rs7903146_TCF7L2",
+    "glucose_fasting",
+    "rs1799884_GCK",
+    "rs9465871_CDKAL1",
+    "bmi",
+    "rs13266634_SLC30A8",
+    "rs5215_KCNJ11",
+    "rs1801282_PPARG",
+    "rs10830963_MTNR1B",
+    "rs4402960_IGF2BP2",
+    "smoking",
+    "hdl_cholesterol",
+    "physical_activity",
+    "systolic_bp",
+    "rs1169288_HNF1A"
+  ],
+  "cv_results": {
+    "Random Forest": {
+      "Accuracy": 0.881875,
+      "F1 Macro": 0.882005980411447,
+      "ROC-AUC (OvR)": 0.9756209778054584,
+      "Accuracy Std": 0.011075028216668337,
+      "F1 Std": 0.012403759944082195
+    },
+    "XGBoost": {
+      "Accuracy": 0.891875,
+      "F1 Macro": 0.8917104749384845,
+      "ROC-AUC (OvR)": 0.9800535737239242,
+      "Accuracy Std": 0.014334181176474671,
+      "F1 Std": 0.014802757134318592
+    },
+    "SVM (RBF)": {
+      "Accuracy": 0.8674999999999999,
+      "F1 Macro": 0.8680127296432893,
+      "ROC-AUC (OvR)": 0.967642307710561,
+      "Accuracy Std": 0.022413026346301407,
+      "F1 Std": 0.021350370528295526
+    }
+  }
+}

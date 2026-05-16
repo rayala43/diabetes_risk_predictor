@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><title>Diabetes Risk Predictor</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#0F172A;color:#E2E8F0}
+  .hdr{background:linear-gradient(135deg,#1E3A5F,#1a5276);padding:28px 40px;border-bottom:1px solid #334155}
+  .hdr h1{font-size:22px;font-weight:600;color:#F1F5F9;margin-bottom:4px}
+  .hdr p{color:#94A3B8;font-size:13px}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 20px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:28px}
+  .stat{background:#1E293B;border-radius:10px;padding:16px;text-align:center;border:1px solid #334155}
+  .stat .n{font-size:26px;font-weight:600;color:#60A5FA}
+  .stat .l{font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.4px;margin-top:3px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .card{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:16px 18px;
+         display:flex;align-items:center;gap:12px;text-decoration:none;color:#E2E8F0;transition:border-color .2s}
+  .card:hover{border-color:#60A5FA}
+  .card-icon{font-size:26px;flex-shrink:0}
+  .card small{color:#64748B;font-size:11px}
+  .card strong{font-size:13px}
+  .ftr{text-align:center;color:#475569;font-size:12px;margin-top:36px;padding-bottom:20px}
+</style></head><body>
+<div class="hdr">
+  <h1>🧬 Diabetes Risk Predictor — Pipeline Dashboard</h1>
+  <p>Genetic + Clinical features · 3-class risk (Low / Medium / High) · 2,000 synthetic patients</p>
+</div>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="n">2,000</div><div class="l">Patients</div></div>
+    <div class="stat"><div class="n">23</div><div class="l">Features</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">SNPs</div></div>
+    <div class="stat"><div class="n" style="color:#22C55E">0.892</div><div class="l">CV Accuracy</div></div>
+    <div class="stat"><div class="n" style="color:#F59E0B">0.892</div><div class="l">F1 Macro</div></div>
+    <div class="stat"><div class="n" style="color:#EF4444">0.980</div><div class="l">ROC-AUC</div></div>
+  </div>
+  <div class="grid">
+      <a class="card" href="eda_class_balance.html" target="_blank">
+        <span class="card-icon">📊</span>
+        <div><strong>Class Balance</strong><br><small>Risk label distribution across 2,000 patients</small></div>
+      </a>
+
+      <a class="card" href="eda_clinical_distributions.html" target="_blank">
+        <span class="card-icon">🎻</span>
+        <div><strong>Clinical Distributions</strong><br><small>Violin plots of all clinical features by risk class</small></div>
+      </a>
+
+      <a class="card" href="eda_correlation.html" target="_blank">
+        <span class="card-icon">🔥</span>
+        <div><strong>Correlation Heatmap</strong><br><small>Pearson correlations between all features</small></div>
+      </a>
+
+      <a class="card" href="eda_prs_hba1c.html" target="_blank">
+        <span class="card-icon">🧬</span>
+        <div><strong>PRS vs HbA1c</strong><br><small>Genetic risk vs glycated haemoglobin scatter</small></div>
+      </a>
+
+      <a class="card" href="eda_snp_dosage.html" target="_blank">
+        <span class="card-icon">🔬</span>
+        <div><strong>SNP Dosage by Class</strong><br><small>Mean risk-allele dosage per SNP per class</small></div>
+      </a>
+
+      <a class="card" href="feature_selection_mi.html" target="_blank">
+        <span class="card-icon">📐</span>
+        <div><strong>Feature Selection</strong><br><small>Mutual information scores (blue = selected)</small></div>
+      </a>
+
+      <a class="card" href="model_comparison.html" target="_blank">
+        <span class="card-icon">🏆</span>
+        <div><strong>Model Comparison</strong><br><small>RF vs XGBoost vs SVM — 5-fold CV</small></div>
+      </a>
+
+      <a class="card" href="confusion_matrix.html" target="_blank">
+        <span class="card-icon">🎯</span>
+        <div><strong>Confusion Matrix</strong><br><small>XGBoost predictions vs ground truth</small></div>
+      </a>
+
+      <a class="card" href="roc_curves.html" target="_blank">
+        <span class="card-icon">📈</span>
+        <div><strong>ROC Curves</strong><br><small>One-vs-Rest AUC per risk class</small></div>
+      </a>
+
+      <a class="card" href="pr_curves.html" target="_blank">
+        <span class="card-icon">📉</span>
+        <div><strong>Precision–Recall</strong><br><small>Average precision per risk class</small></div>
+      </a>
+
+      <a class="card" href="shap_global_importance.html" target="_blank">
+        <span class="card-icon">💡</span>
+        <div><strong>SHAP Global</strong><br><small>Mean |SHAP| averaged across all classes</small></div>
+      </a>
+
+      <a class="card" href="shap_per_class.html" target="_blank">
+        <span class="card-icon">🎨</span>
+        <div><strong>SHAP per Class</strong><br><small>Top-15 features for each risk level</small></div>
+      </a>
+
+      <a class="card" href="shap_beeswarm.html" target="_blank">
+        <span class="card-icon">🐝</span>
+        <div><strong>SHAP Beeswarm</strong><br><small>Per-patient SHAP scatter for High Risk</small></div>
+      </a>
+
+      <a class="card" href="shap_waterfall.html" target="_blank">
+        <span class="card-icon">🌊</span>
+        <div><strong>SHAP Waterfall</strong><br><small>Single patient explanation — highest risk</small></div>
+      </a></div>
+</div>
+<div class="ftr">Best model: <strong>XGBoost</strong> &nbsp;|&nbsp;
+Built by Rayala Madhu Bhanu Varma · GenepoweRx</div>
+</body></html>
